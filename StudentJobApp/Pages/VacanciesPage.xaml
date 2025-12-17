@@ -1,0 +1,67 @@
+﻿<Page x:Class="StudentJobApp.Pages.VacanciesPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:StudentJobApp.Pages"
+      xmlns:controls="clr-namespace:StudentJobApp.Controls"
+      xmlns:models="clr-namespace:StudentJobApp.Models"
+      xmlns:system="clr-namespace:System;assembly=mscorlib"
+      mc:Ignorable="d" 
+      Title="Список вакансий" 
+      Background="#F5F5F7"
+      d:DesignHeight="700" d:DesignWidth="450">
+
+    <Page.Resources>
+        <!-- Объявляем BooleanToVisibilityConverter -->
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        
+        <!-- Стили для текста -->
+        <Style x:Key="HeaderTextStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="22"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="Margin" Value="10,15,10,5"/>
+        </Style>
+
+        <Style x:Key="TagStyle" TargetType="Border">
+            <Setter Property="Background" Value="#E8E8ED"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="Margin" Value="0,0,8,8"/>
+        </Style>
+
+        <Style x:Key="TagTextStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="#2C2C2E"/>
+        </Style>
+        
+        <!-- DataTemplate для отображения вакансий -->
+        <DataTemplate x:Key="VacancyTemplate" DataType="models:Vacancy">
+            <controls:VacancyCard Vacancy="{Binding}"/>
+        </DataTemplate>
+    </Page.Resources>
+
+    <Grid>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <!-- Заголовок -->
+                <TextBlock Text="Для вас" Style="{StaticResource HeaderTextStyle}"/>
+
+                <!-- Список вакансий -->
+                <ItemsControl x:Name="VacanciesList" 
+                              ItemTemplate="{StaticResource VacancyTemplate}"
+                              ItemsSource="{Binding Vacancies}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+
+                <!-- Пустое пространство внизу -->
+                <Rectangle Height="20" Fill="Transparent"/>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

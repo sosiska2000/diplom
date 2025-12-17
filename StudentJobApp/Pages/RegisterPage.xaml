@@ -4,11 +4,10 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:StudentJobApp.Pages"
-      mc:Ignorable="d" 
-      d:DesignHeight="500" d:DesignWidth="800" MinHeight="500" MinWidth="800" Title="RegisterPage">
+      mc:Ignorable="d" MinHeight="800" MinWidth="600" Title="RegisterPage">
 
     <Grid>
-        <StackPanel Width="300" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel Width="300" Margin="0,20,0,0">
 
             <TextBlock Text="Email" Foreground="Gray" Margin="5,0,0,-25" FontSize="12"/>
             <TextBox x:Name="EmailTextBox" Height="30" Margin="0,25,0,10"/>
@@ -37,5 +36,7 @@
 
             <Button Content="Зарегистрироваться" Height="40" Margin="0,20"/>
         </StackPanel>
+
+        <Button Content="←" Width="40" Height="40" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10" Click="BackButton_Click"/>
     </Grid>
 </Page>

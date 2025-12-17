@@ -24,7 +24,7 @@ namespace StudentJobApp
         public MainWindow()
         {
             InitializeComponent();
-            Mainframe.Navigate(new StartPage(Mainframe));
+            Mainframe.Navigate(new StartPage());
         }
     }
 }

@@ -8,13 +8,12 @@
       d:DesignHeight="450" d:DesignWidth="800"
       Title="StartPage">
     <Grid>
-        <Frame x:Name="frame" NavigationUIVisibility="Hidden"/>
         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="300">
             <TextBlock Text="Выберите, кто вы" FontSize="24" TextAlignment="Center" Margin="0,0,0,20"/>
-            <Button Content="Работодатель" Height="40" Margin="0,5"/>
-            <Button Content="Студент" Height="40" Margin="0,5"/>
-            <Button Content="Регистрация" Height="40" Margin="0,20"/>
+            <Button Content="Работодатель" Height="40" Margin="0,5" Click="LoginButton_Click"/>
+            <Button Content="Студент" Height="40" Margin="0,5" Click="LoginButton_Click"/>
+            <Button Content="Регистрация" Height="40" Margin="0,20" Click="RegisterButton_Click"/>
+            <Button Content="Вакансии" Height="40" Margin="0,20" Click="Vacancy_Click"/>
         </StackPanel>
-        <Button Content="←" Width="40" Height="40" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10"/>
     </Grid>
 </Page>

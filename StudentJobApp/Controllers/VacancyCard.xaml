@@ -1,0 +1,128 @@
+﻿<UserControl x:Class="StudentJobApp.Controls.VacancyCard"
+             x:Name="vacancyControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" d:DesignWidth="400" Height="292">
+
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisConverter"/>
+
+        <Style x:Key="VacancyTitleStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+        </Style>
+
+        <Style x:Key="SalaryStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+        </Style>
+
+        <Style x:Key="InfoTextStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="#666666"/>
+            <Setter Property="Margin" Value="0,2,0,2"/>
+        </Style>
+
+        <Style x:Key="CompanyStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="#666666"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+        </Style>
+
+        <Style x:Key="RatingStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="#666666"/>
+        </Style>
+
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#005FFF"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Border Background="White" CornerRadius="12" Margin="10,0,10,0" Padding="15" Height="280" VerticalAlignment="Top">
+        <StackPanel>
+            <!-- Название вакансии -->
+            <TextBlock Text="{Binding Title}" 
+                       Style="{StaticResource VacancyTitleStyle}"/>
+
+            <!-- Зарплата -->
+            <TextBlock Text="{Binding Salary}" 
+                       Style="{StaticResource SalaryStyle}"/>
+
+            <!-- Требования -->
+            <StackPanel Margin="0,8,0,8">
+                <ItemsControl ItemsSource="{Binding Requirements}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding}" 
+                                       Style="{StaticResource InfoTextStyle}"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+
+            <!-- Компания и иконка -->
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                <TextBlock Text="{Binding Icon}" 
+                           FontSize="16"
+                           Margin="0,0,5,0"
+                           VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding Company}" 
+                           Style="{StaticResource CompanyStyle}"/>
+            </StackPanel>
+
+            <!-- Рейтинг (если есть) -->
+            <StackPanel Orientation="Horizontal" 
+                        Margin="0,0,0,5"
+                        Visibility="{Binding HasRating, Converter={StaticResource BoolToVisConverter}}">
+                <TextBlock Text="{Binding Rating, StringFormat={}{0:F1}}" 
+                           Style="{StaticResource RatingStyle}"
+                           FontWeight="SemiBold"/>
+                <TextBlock Text=" • " Style="{StaticResource RatingStyle}"/>
+                <TextBlock Text="{Binding ReviewsCount, StringFormat={}{0} отзывов}" 
+                           Style="{StaticResource RatingStyle}"/>
+            </StackPanel>
+
+            <!-- Местоположение -->
+            <TextBlock Text="{Binding Location}" 
+                       Style="{StaticResource InfoTextStyle}" 
+                       Margin="0,0,0,15"/>
+
+            <!-- Кнопки -->
+            <StackPanel Orientation="Horizontal" Margin="10,5,0,0">
+                <Button Content="Откликнуться" 
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        Width="120"
+                        Margin="0,0,10,0"
+                        Visibility="{Binding ShowApplyButton, Converter={StaticResource BoolToVisConverter}}"/>
+                <Button Content="Связаться" 
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        Width="100"
+                        Visibility="{Binding ShowContactButton, Converter={StaticResource BoolToVisConverter}}"/>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

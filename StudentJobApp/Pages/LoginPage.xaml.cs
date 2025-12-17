@@ -20,9 +20,23 @@ namespace StudentJobApp.Pages
     /// </summary>
     public partial class LoginPage : Page
     {
-        public LoginPage()
+        private Frame frame;
+        public LoginPage(Frame frame)
         {
             InitializeComponent();
+        }
+        private void RegisterButton_Click(object sender, System.Windows.RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new RegisterPage(frame));
+        }
+        private void BackButton_Click(object sender, System.Windows.RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new StartPage());
+        }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+
         }
     }
 }
