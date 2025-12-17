@@ -61,19 +61,15 @@
         </Style>
     </UserControl.Resources>
 
-    <!-- Убрали фиксированные высоты, добавили VerticalAlignment="Stretch" -->
     <Border Background="White" CornerRadius="12" Margin="10,8,10,8" Padding="15" VerticalAlignment="Stretch">
         <StackPanel>
-            <!-- Название вакансии -->
             <TextBlock Text="{Binding Title}" 
                        Style="{StaticResource VacancyTitleStyle}"/>
 
-            <!-- Зарплата -->
             <TextBlock Text="{Binding Salary}" 
                        Style="{StaticResource SalaryStyle}"/>
 
-            <!-- Требования -->
-            <StackPanel Margin="0,10,0,8">
+            <StackPanel Margin="0,8,0,8">
                 <ItemsControl ItemsSource="{Binding Requirements}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
@@ -84,17 +80,14 @@
                 </ItemsControl>
             </StackPanel>
 
-            <!-- Компания -->
             <TextBlock Text="{Binding Company}" 
                        Style="{StaticResource CompanyStyle}"
                        Margin="0,0,0,10"/>
 
-            <!-- Местоположение -->
             <TextBlock Text="{Binding Location}" 
                        Style="{StaticResource InfoTextStyle}" 
                        Margin="0,0,0,15"/>
 
-            <!-- Кнопки -->
             <StackPanel Orientation="Horizontal" Margin="10,5,0,0">
                 <Button Content="Откликнуться" 
                         Style="{StaticResource PrimaryButtonStyle}"

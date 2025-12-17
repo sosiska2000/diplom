@@ -4,16 +4,115 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:StudentJobApp.Pages"
-      mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
-      Title="StartPage">
+      mc:Ignorable="d" d:DesignWidth="450"
+      Title="StudentJob"
+      Background="#F5F5F7" Height="850">
+
+    <Page.Resources>
+        <Style x:Key="TitleStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="28"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,0,30"/>
+        </Style>
+
+        <Style x:Key="SubtitleStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Foreground" Value="#666666"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="0,0,0,40"/>
+        </Style>
+
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#005FFF"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Height" Value="52"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="12">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#005FFF"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Height" Value="52"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="BorderBrush" Value="#005FFF"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="12" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="TransparentButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#005FFF"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </Page.Resources>
+
     <Grid>
-        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="300">
-            <TextBlock Text="Выберите, кто вы" FontSize="24" TextAlignment="Center" Margin="0,0,0,20"/>
-            <Button Content="Работодатель" Height="40" Margin="0,5" Click="LoginButton_Click"/>
-            <Button Content="Студент" Height="40" Margin="0,5" Click="LoginButton_Click"/>
-            <Button Content="Регистрация" Height="40" Margin="0,20" Click="RegisterButton_Click"/>
-            <Button Content="Вакансии" Height="40" Margin="0,20" Click="Vacancy_Click"/>
-        </StackPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="20">
+                <!-- Логотип и заголовок -->
+                <StackPanel Margin="0,0,0,20" HorizontalAlignment="Center">
+                    <TextBlock Text="💼" FontSize="40" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+                    <TextBlock Text="StudentJob" Style="{StaticResource TitleStyle}"/>
+                    <TextBlock Text="Найдите работу для студентов или талант для вашей компании" Style="{StaticResource SubtitleStyle}"/>
+                </StackPanel>
+
+                <!-- Карточка с выбором роли -->
+                <Border Background="White" CornerRadius="12" Margin="0,0,0,20" Padding="25">
+                    <StackPanel>
+                        <TextBlock Text="Я ищу работу" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,15" HorizontalAlignment="Center"/> 
+                        <Button Content="Войти как студент" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,0,10" Click="StudentLogin_Click"/> 
+                    </StackPanel>
+                </Border>
+
+                <!-- Карточка для работодателей -->
+                <Border Background="White" CornerRadius="12" Margin="0,0,0,20" Padding="25">
+                    <StackPanel>
+                        <TextBlock Text="Я работодатель" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,15" HorizontalAlignment="Center"/>
+                        <Button Content="Войти как работодатель" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,0,10" Click="EmployerLogin_Click"/>
+                        
+                    </StackPanel>
+                </Border>
+
+                <!-- Просмотр вакансий без регистрации -->
+                <Border Background="White" CornerRadius="12" Padding="25">
+                    <StackPanel>
+                        <TextBlock Text="Зарегистрироваться" FontSize="16"  FontWeight="SemiBold" Margin="0,0,0,15" HorizontalAlignment="Center"/>
+                        <Button Content="Зарегистрироваться"  Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,0,20" Click="StudentRegister_Click"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Пустое пространство внизу -->
+                <Rectangle Height="40" Fill="Transparent"/>
+            </StackPanel>
+        </ScrollViewer>
     </Grid>
 </Page>

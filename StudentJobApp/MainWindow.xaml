@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:StudentJobApp"
         mc:Ignorable="d"
-        Title="MainWindow" MinHeight="450" MinWidth="600">
+        Title="MainWindow" MinHeight="750" MinWidth="200">
     <Grid>
         <Frame x:Name="Mainframe" NavigationUIVisibility="Hidden"/>
     </Grid>

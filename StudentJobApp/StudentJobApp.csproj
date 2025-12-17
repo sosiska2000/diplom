@@ -122,6 +122,7 @@
     <Compile Include="Classes\Student.cs" />
     <Compile Include="Classes\StudentSchedule.cs" />
     <Compile Include="Classes\Users.cs" />
+    <Compile Include="Classes\UserSession.cs" />
     <Compile Include="Classes\Vacancy.cs" />
     <Compile Include="Controllers\VacancyCard.xaml.cs">
       <DependentUpon>VacancyCard.xaml</DependentUpon>
@@ -134,7 +135,19 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Pages\RegisterEmployerPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Pages\RegisterPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\RegisterRolePage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\RegisterStudentPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -151,8 +164,17 @@
     <Compile Include="Pages\LoginPage.xaml.cs">
       <DependentUpon>LoginPage.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Pages\RegisterEmployerPage.xaml.cs">
+      <DependentUpon>RegisterEmployerPage.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Pages\RegisterPage.xaml.cs">
       <DependentUpon>RegisterPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\RegisterRolePage.xaml.cs">
+      <DependentUpon>RegisterRolePage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\RegisterStudentPage.xaml.cs">
+      <DependentUpon>RegisterStudentPage.xaml</DependentUpon>
     </Compile>
     <Compile Include="Pages\StartPage.xaml.cs">
       <DependentUpon>StartPage.xaml</DependentUpon>

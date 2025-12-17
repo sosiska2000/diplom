@@ -5,23 +5,155 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:StudentJobApp.Pages"
       mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
-      Title="LoginPage">
+      d:DesignHeight="700" d:DesignWidth="450"
+      Title="Вход"
+      Background="#F5F5F7">
+
+    <Page.Resources>
+        <!-- Стили в стиле VacanciesPage -->
+        <Style x:Key="HeaderTextStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="22"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="Margin" Value="10,15,10,5"/>
+        </Style>
+
+        <Style x:Key="LabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="#2C2C2E"/>
+            <Setter Property="Margin" Value="0,10,0,5"/>
+        </Style>
+
+        <Style x:Key="InputBorderStyle" TargetType="Border">
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#E8E8ED"/>
+            <Setter Property="Height" Value="48"/>
+            <Setter Property="Padding" Value="12"/>
+        </Style>
+
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#005FFF"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Height" Value="48"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#005FFF"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style x:Key="BackButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#2C2C2E"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Width" Value="40"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </Page.Resources>
 
     <Grid>
-        <!-- Назад -->
-        <Button Content="←" Width="40" Height="40" Margin="10" HorizontalAlignment="Left" VerticalAlignment="Top" Click="BackButton_Click"/>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <!-- Заголовок и кнопка назад -->
+                <StackPanel Orientation="Horizontal" Margin="15,10,15,5">
+                    <Button Content="←" 
+                            Style="{StaticResource BackButtonStyle}"
+                            Click="BackButton_Click"/>
+                    <TextBlock Text="Вход в аккаунт" 
+                               Style="{StaticResource HeaderTextStyle}"
+                               VerticalAlignment="Center"
+                               Margin="10,0,0,0"/>
+                </StackPanel>
 
-        <StackPanel Width="300" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <!-- Форма входа -->
+                <Border Background="White" 
+                        CornerRadius="12" 
+                        Margin="15,10,15,15" 
+                        Padding="20">
+                    <StackPanel>
+                        <!-- Email -->
+                        <TextBlock Text="Email" 
+                                   Style="{StaticResource LabelStyle}"/>
+                        <Border Style="{StaticResource InputBorderStyle}">
+                            <TextBox x:Name="EmailTextBox" 
+                                     BorderThickness="0"
+                                     Background="Transparent"
+                                     FontSize="14"
+                                     VerticalContentAlignment="Center"/>
+                        </Border>
 
-            <TextBlock Text="Email" Margin="0,5"/>
-            <TextBox x:Name="EmailTextBox" Height="30" Margin="0,5"/>
+                        <!-- Пароль -->
+                        <TextBlock Text="Пароль" 
+                                   Style="{StaticResource LabelStyle}"
+                                   Margin="0,15,0,0"/>
+                        <Border Style="{StaticResource InputBorderStyle}">
+                            <PasswordBox x:Name="PasswordBox" 
+                                         BorderThickness="0"
+                                         Background="Transparent"
+                                         FontSize="14"
+                                         VerticalContentAlignment="Center"/>
+                        </Border>
 
-            <TextBlock Text="Password" Margin="0,5"/>
-            <PasswordBox Margin="0,5" Height="30"/>
+                        <!-- Кнопка входа -->
+                        <Button Content="Войти" 
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                Margin="0,25,0,10"
+                                Click="LoginButton_Click"/>
 
-            <Button Content="Войти" Height="35" Margin="0,10" Width="120" Click="Button_Click"/>
-            <Button Content="Зарегистрироваться" Height="35" Margin="0,10" Width="120" Click="RegisterButton_Click"/>
-        </StackPanel>
+                        <!-- Разделитель -->
+                        <StackPanel Orientation="Horizontal" Margin="0,10" HorizontalAlignment="Center">
+                            <Rectangle Height="1" Fill="#E8E8ED" Width="165" />
+                            <TextBlock Text="или" 
+                                       Foreground="#8E8E93" 
+                                       Margin="10,0"
+                                       VerticalAlignment="Center"/>
+                            <Rectangle Height="1" Fill="#E8E8ED" Width="165"/>
+                        </StackPanel>
+
+                        <!-- Кнопка регистрации -->
+                        <Button Content="Зарегистрироваться" 
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                Click="RegisterButton_Click"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Дополнительная информация -->
+                <TextBlock Text="Войдите, чтобы откликаться на вакансии и управлять профилем" 
+                           Foreground="#8E8E93"
+                           FontSize="13"
+                           TextWrapping="Wrap"
+                           HorizontalAlignment="Center"
+                           Margin="20,10"
+                           TextAlignment="Center"/>
+
+                <!-- Пустое пространство внизу -->
+                <Rectangle Height="30" Fill="Transparent"/>
+            </StackPanel>
+        </ScrollViewer>
     </Grid>
 </Page>
