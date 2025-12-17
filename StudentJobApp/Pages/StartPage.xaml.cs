@@ -15,7 +15,7 @@ namespace StudentJobApp.Pages
             NavigationService.Navigate(new LoginPage());
         }
 
-        private void StudentRegister_Click(object sender, RoutedEventArgs e)
+        private void Register_Click(object sender, RoutedEventArgs e)
         {
             NavigationService.Navigate(new RegisterRolePage()); // Новая страница выбора роли
         }
@@ -23,16 +23,6 @@ namespace StudentJobApp.Pages
         private void EmployerLogin_Click(object sender, RoutedEventArgs e)
         {
             NavigationService.Navigate(new LoginPage());
-        }
-
-        private void EmployerRegister_Click(object sender, RoutedEventArgs e)
-        {
-            NavigationService.Navigate(new RegisterRolePage()); // Новая страница выбора роли
-        }
-
-        private void ViewVacancies_Click(object sender, RoutedEventArgs e)
-        {
-            NavigationService.Navigate(new VacanciesPage());
         }
     }
 }
