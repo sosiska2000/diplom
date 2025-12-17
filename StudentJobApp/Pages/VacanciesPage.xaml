@@ -46,7 +46,10 @@
         <ScrollViewer VerticalScrollBarVisibility="Auto">
             <StackPanel>
                 <!-- Заголовок -->
-                <TextBlock Text="Для вас" Style="{StaticResource HeaderTextStyle}"/>
+                <StackPanel Orientation="Horizontal" Margin="10,15,10,5">
+                    <TextBlock Text="Для вас" Style="{StaticResource HeaderTextStyle}" VerticalAlignment="Center"/>
+                    
+                </StackPanel>
 
                 <!-- Список вакансий -->
                 <ItemsControl x:Name="VacanciesList" 

@@ -1,19 +1,93 @@
 ﻿using System.Collections.ObjectModel;
+using System.ComponentModel;
 
 namespace StudentJobApp.Models
 {
-    public class Vacancy
+    public class Vacancy : INotifyPropertyChanged
     {
-        public string Title { get; set; }
-        public string Salary { get; set; }
-        public ObservableCollection<string> Requirements { get; set; } = new ObservableCollection<string>();
-        public string Company { get; set; }
-        public string Location { get; set; }
-        public string Icon { get; set; }
-        public bool HasRating { get; set; }
-        public double Rating { get; set; }
-        public int ReviewsCount { get; set; }
-        public bool ShowApplyButton { get; set; } = true;
-        public bool ShowContactButton { get; set; } = true;
+        public int Id { get; set; }
+
+        private string _title;
+        public string Title
+        {
+            get => _title;
+            set
+            {
+                _title = value;
+                OnPropertyChanged(nameof(Title));
+            }
+        }
+
+        private string _salary;
+        public string Salary
+        {
+            get => _salary;
+            set
+            {
+                _salary = value;
+                OnPropertyChanged(nameof(Salary));
+            }
+        }
+
+        private ObservableCollection<string> _requirements = new ObservableCollection<string>();
+        public ObservableCollection<string> Requirements
+        {
+            get => _requirements;
+            set
+            {
+                _requirements = value;
+                OnPropertyChanged(nameof(Requirements));
+            }
+        }
+
+        private string _company;
+        public string Company
+        {
+            get => _company;
+            set
+            {
+                _company = value;
+                OnPropertyChanged(nameof(Company));
+            }
+        }
+
+        private string _location;
+        public string Location
+        {
+            get => _location;
+            set
+            {
+                _location = value;
+                OnPropertyChanged(nameof(Location));
+            }
+        }
+
+        private bool _showApplyButton = true;
+        public bool ShowApplyButton
+        {
+            get => _showApplyButton;
+            set
+            {
+                _showApplyButton = value;
+                OnPropertyChanged(nameof(ShowApplyButton));
+            }
+        }
+
+        private bool _showContactButton = true;
+        public bool ShowContactButton
+        {
+            get => _showContactButton;
+            set
+            {
+                _showContactButton = value;
+                OnPropertyChanged(nameof(ShowContactButton));
+            }
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected virtual void OnPropertyChanged(string propertyName = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
     }
 }
